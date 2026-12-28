@@ -1,0 +1,1742 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aulia Shandika - Mahasiswa Sistem Informasi UMSU</title>
+    <meta
+      name="description"
+      content="Website pribadi Aulia Shandika, mahasiswa Sistem Informasi UMSU, Medan."
+    />
+
+    <!-- FONT: Plus Jakarta Sans (teks) + JetBrains Mono (unsur kode) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Foto galeri yang filenya belum ada diganti kotak "tambahkan foto".
+      // Diletakkan di <head> agar fungsi ini sudah siap sebelum gambar dimuat.
+      function fotoKosong(img) {
+        const kotak = img.parentElement;
+        kotak.classList.add("kosong");
+        kotak.querySelector("figcaption").textContent = img.getAttribute("src");
+        img.remove();
+      }
+    </script>
+
+    <style>
+      /* ========================================
+           WARNA & VARIABEL
+           (sama dengan website Aulia Shandika Motor)
+        ======================================== */
+      :root {
+        --maroon: #8b1e3f;
+        --maroon-gelap: #6a1530;
+        --pink: #f6c9d6;
+        --pink-muda: #fdf1f5;
+        --hitam: #1d1418;
+        --abu: #6f6268;
+        --garis: #f0e1e7;
+        --putih: #ffffff;
+        --hijau: #1f9d61;
+
+        --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+        --radius: 20px;
+        --bayangan: 0 10px 30px rgba(139, 30, 63, 0.08);
+        --bayangan-hover: 0 18px 40px rgba(139, 30, 63, 0.16);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+        background: #fffafb;
+        color: var(--hitam);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .mono {
+        font-family: var(--mono);
+      }
+
+      /* Tanda untuk data yang belum diisi */
+      .cek {
+        background: #fff4dc;
+        color: #a26a12;
+        padding: 0 6px;
+        border-radius: 6px;
+        font-weight: 700;
+      }
+
+      /* ========================================
+           HEADER & NAVIGASI
+        ======================================== */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--garis);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 0.3px;
+      }
+
+      .logo-kode {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--hitam);
+        color: var(--pink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .logo span {
+        color: var(--maroon);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      nav a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--abu);
+        padding: 9px 14px;
+        border-radius: 999px;
+        transition: 0.25s;
+      }
+
+      nav a:hover,
+      nav a.aktif {
+        color: var(--maroon);
+        background: var(--pink-muda);
+      }
+
+      .btn-nav {
+        margin-left: 8px;
+        background: var(--maroon) !important;
+        color: var(--putih) !important;
+      }
+
+      .btn-nav:hover {
+        background: var(--maroon-gelap) !important;
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--garis);
+        border-radius: 12px;
+        background: var(--putih);
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      /* ========================================
+           HERO
+        ======================================== */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 64px 0 80px;
+        background:
+          radial-gradient(
+            circle at 85% 15%,
+            rgba(246, 201, 214, 0.8) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 5% 95%,
+            rgba(246, 201, 214, 0.5) 0%,
+            transparent 35%
+          ),
+          var(--pink-muda);
+      }
+
+      /* Latar titik-titik seperti kertas grafik (unsur IT) */
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(139, 30, 63, 0.13) 1.2px,
+          transparent 1.2px
+        );
+        background-size: 22px 22px;
+        mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .hero-utama {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--garis);
+        border-radius: 28px;
+        padding: 44px;
+        box-shadow: var(--bayangan);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        background: #e8f7ef;
+        color: #167345;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--hijau);
+        box-shadow: 0 0 0 0 rgba(31, 157, 97, 0.6);
+        animation: denyut 1.8s infinite;
+      }
+
+      @keyframes denyut {
+        70% {
+          box-shadow: 0 0 0 8px rgba(31, 157, 97, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(31, 157, 97, 0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -1.2px;
+        margin-bottom: 14px;
+      }
+
+      .hero h1 .warna {
+        color: var(--maroon);
+      }
+
+      /* Teks berganti seperti sedang diketik */
+      .ketik {
+        font-family: var(--mono);
+        font-size: 17px;
+        color: var(--maroon);
+        margin-bottom: 18px;
+        min-height: 28px;
+      }
+
+      .ketik .kursor {
+        display: inline-block;
+        width: 9px;
+        height: 20px;
+        margin-left: 2px;
+        background: var(--maroon);
+        vertical-align: -3px;
+        animation: kedip 1s steps(1) infinite;
+      }
+
+      @keyframes kedip {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero-utama p {
+        color: var(--abu);
+        font-size: 16px;
+        max-width: 560px;
+        margin-bottom: 28px;
+      }
+
+      .hero-utama p strong {
+        color: var(--hitam);
+      }
+
+      .tombol {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 26px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        transition: 0.25s;
+      }
+
+      .btn-utama {
+        background: var(--maroon);
+        color: var(--putih);
+        box-shadow: 0 8px 20px rgba(139, 30, 63, 0.25);
+      }
+
+      .btn-utama:hover {
+        background: var(--maroon-gelap);
+        transform: translateY(-2px);
+      }
+
+      .btn-garis {
+        background: var(--putih);
+        border: 1px solid var(--garis);
+      }
+
+      .btn-garis:hover {
+        border-color: var(--maroon);
+        color: var(--maroon);
+      }
+
+      /* ---------- Kartu profil ---------- */
+      .kartu-profil {
+        background: var(--putih);
+        border: 1px solid var(--garis);
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow: var(--bayangan);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .foto-profil {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3.4;
+        background: linear-gradient(150deg, var(--pink) 0%, var(--maroon) 100%);
+      }
+
+      .foto-profil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .foto-profil .lencana-kode {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: rgba(29, 20, 24, 0.82);
+        color: var(--pink);
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 10px;
+      }
+
+      .kartu-profil h2 {
+        font-size: 22px;
+        font-weight: 800;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      .kartu-profil .peran {
+        text-align: center;
+        color: var(--abu);
+        font-size: 14px;
+        margin-top: -10px;
+      }
+
+      .info-mini {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .info-mini div {
+        text-align: center;
+        background: var(--pink-muda);
+        border: 1px solid var(--garis);
+        border-radius: 14px;
+        padding: 10px 6px;
+      }
+
+      .info-mini strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--maroon);
+      }
+
+      .info-mini small {
+        font-size: 11px;
+        color: var(--abu);
+        font-weight: 600;
+      }
+
+      /* ---------- Jendela terminal (unsur IT) ---------- */
+      .terminal {
+        position: relative;
+        margin-top: 28px;
+        background: var(--hitam);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(29, 20, 24, 0.25);
+        grid-column: 1 / -1;
+      }
+
+      .terminal-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        background: #2a1f24;
+      }
+
+      .terminal-bar i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+
+      .terminal-bar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .terminal-bar i:nth-child(3) {
+        background: #28c840;
+      }
+
+      .terminal-bar span {
+        margin-left: 10px;
+        color: #a2959b;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .terminal pre {
+        padding: 18px 22px 22px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        line-height: 1.75;
+        color: #e9dde2;
+        overflow-x: auto;
+      }
+
+      .t-prompt {
+        color: #28c840;
+      }
+      .t-kunci {
+        color: var(--pink);
+      }
+      .t-teks {
+        color: #ffd58a;
+      }
+      .t-abu {
+        color: #8f7f86;
+      }
+
+      /* ========================================
+           SECTION UMUM
+        ======================================== */
+      section.blok {
+        padding: 80px 0 10px;
+      }
+
+      .judul-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .judul-section .kode {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--maroon);
+        font-weight: 500;
+      }
+
+      .judul-section h2 {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        line-height: 1.2;
+      }
+
+      .judul-section p {
+        color: var(--abu);
+        font-size: 15px;
+        max-width: 440px;
+      }
+
+      .kartu {
+        background: var(--putih);
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        box-shadow: var(--bayangan);
+      }
+
+      /* ========================================
+           GALERI FOTO
+        ======================================== */
+      .galeri {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 200px;
+        gap: 16px;
+      }
+
+      .foto {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--garis);
+        background: linear-gradient(
+          150deg,
+          var(--pink-muda) 0%,
+          var(--pink) 100%
+        );
+        cursor: zoom-in;
+      }
+
+      .foto.besar {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+
+      .foto.lebar {
+        grid-column: span 2;
+      }
+
+      .foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .foto:hover img {
+        transform: scale(1.06);
+      }
+
+      .foto figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 30px 16px 14px;
+        background: linear-gradient(
+          0deg,
+          rgba(29, 20, 24, 0.8) 0%,
+          transparent 100%
+        );
+        color: var(--putih);
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.3s;
+      }
+
+      .foto:hover figcaption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Tampilan jika file foto belum ada */
+      .foto.kosong {
+        cursor: default;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 2px dashed var(--pink);
+        color: var(--maroon);
+        text-align: center;
+        padding: 12px;
+      }
+
+      .foto.kosong::before {
+        content: "📷";
+        font-size: 28px;
+      }
+
+      .foto.kosong figcaption {
+        position: static;
+        background: none;
+        color: var(--abu);
+        opacity: 1;
+        transform: none;
+        padding: 0;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      /* Lightbox (foto diperbesar) */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(29, 20, 24, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        cursor: zoom-out;
+      }
+
+      .lightbox.buka {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-height: 85vh;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ========================================
+           RIWAYAT PENDIDIKAN (TIMELINE)
+        ======================================== */
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 22px;
+        padding-left: 34px;
+      }
+
+      /* Garis vertikal */
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        border-radius: 3px;
+        background: linear-gradient(180deg, var(--maroon) 0%, var(--pink) 100%);
+      }
+
+      .tl-item {
+        position: relative;
+      }
+
+      .tl-item::before {
+        content: "";
+        position: absolute;
+        left: -31px;
+        top: 26px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--putih);
+        border: 4px solid var(--maroon);
+      }
+
+      .tl-item.sekarang::before {
+        background: var(--maroon);
+        box-shadow: 0 0 0 6px rgba(139, 30, 63, 0.15);
+      }
+
+      .tl-kartu {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 18px;
+        align-items: center;
+        padding: 22px 24px;
+        transition: 0.25s;
+      }
+
+      .tl-kartu:hover {
+        transform: translateX(4px);
+        box-shadow: var(--bayangan-hover);
+      }
+
+      .tl-ikon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: var(--pink-muda);
+        border: 1px solid var(--pink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+      }
+
+      .tl-item.sekarang .tl-ikon {
+        background: linear-gradient(
+          135deg,
+          var(--hitam) 0%,
+          var(--maroon) 100%
+        );
+        border-color: transparent;
+      }
+
+      .tl-jenjang {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--maroon);
+        font-weight: 700;
+      }
+
+      .tl-kartu h3 {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .tl-kartu p {
+        color: var(--abu);
+        font-size: 14px;
+      }
+
+      .tl-tahun {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--pink-muda);
+        color: var(--maroon);
+      }
+
+      .tl-item.sekarang .tl-tahun {
+        background: var(--maroon);
+        color: var(--putih);
+      }
+
+      /* ========================================
+           KEAHLIAN
+        ======================================== */
+      .keahlian-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .keahlian {
+        padding: 26px;
+        transition: 0.25s;
+      }
+
+      .keahlian:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--bayangan-hover);
+      }
+
+      .keahlian .ikon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--hitam);
+        color: var(--pink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+
+      .keahlian h3 {
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .keahlian p {
+        color: var(--abu);
+        font-size: 14px;
+        margin-bottom: 14px;
+      }
+
+      .chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 11px;
+        border-radius: 8px;
+        background: var(--pink-muda);
+        border: 1px solid var(--garis);
+        color: var(--maroon-gelap);
+      }
+
+      /* ========================================
+           PROYEK
+        ======================================== */
+      .proyek-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .proyek {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: 0.25s;
+      }
+
+      .proyek:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--bayangan-hover);
+      }
+
+      .proyek-gambar {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--hitam);
+      }
+
+      .proyek-gambar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        transition: 0.4s;
+      }
+
+      .proyek:hover .proyek-gambar img {
+        transform: scale(1.04);
+      }
+
+      /* Pratinjau kode untuk proyek website pribadi */
+      .proyek-gambar pre {
+        height: 100%;
+        padding: 22px 24px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.7;
+        color: #e9dde2;
+        background:
+          radial-gradient(
+            circle at 90% 10%,
+            rgba(139, 30, 63, 0.55) 0%,
+            transparent 50%
+          ),
+          var(--hitam);
+      }
+
+      .proyek-body {
+        padding: 22px 24px 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .proyek-body h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin: 12px 0 6px;
+      }
+
+      .proyek-body p {
+        color: var(--abu);
+        font-size: 14px;
+        margin-bottom: 16px;
+        flex: 1;
+      }
+
+      .fitur {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 14px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .fitur li::before {
+        content: "✓ ";
+        color: var(--hijau);
+        font-weight: 800;
+      }
+
+      /* ========================================
+           KONTAK
+        ======================================== */
+      .kontak {
+        position: relative;
+        overflow: hidden;
+        margin-top: 80px;
+        border-radius: 28px;
+        padding: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--hitam) 0%,
+          var(--maroon-gelap) 55%,
+          var(--maroon) 100%
+        );
+        color: var(--putih);
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .kontak::after {
+        content: "</>";
+        position: absolute;
+        right: -10px;
+        bottom: -60px;
+        font-family: var(--mono);
+        font-size: 200px;
+        font-weight: 700;
+        color: rgba(246, 201, 214, 0.07);
+        pointer-events: none;
+      }
+
+      .kontak .kode {
+        font-family: var(--mono);
+        color: var(--pink);
+        font-size: 13px;
+      }
+
+      .kontak h2 {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 6px 0 10px;
+      }
+
+      .kontak p {
+        color: #ecd9e0;
+        font-size: 15px;
+      }
+
+      .kontak-list {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 10px;
+      }
+
+      .kontak-list a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: 0.25s;
+      }
+
+      .kontak-list a:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateX(4px);
+      }
+
+      .kontak-list .ikon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--pink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .kontak-list small {
+        display: block;
+        font-size: 12px;
+        color: #ecd3dc;
+      }
+
+      .kontak-list strong {
+        font-size: 14px;
+      }
+
+      .kontak-list .cek {
+        font-size: 12px;
+      }
+
+      /* ========================================
+           FOOTER
+        ======================================== */
+      footer {
+        margin-top: 70px;
+        border-top: 1px solid var(--garis);
+        padding: 26px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--abu);
+      }
+
+      .footer-inner .mono {
+        color: var(--maroon);
+      }
+
+      /* ========================================
+           ANIMASI MUNCUL SAAT DI-SCROLL
+        ======================================== */
+      .muncul {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .muncul.tampil {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ========================================
+           RESPONSIVE
+        ======================================== */
+      @media (max-width: 1000px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .keahlian-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .galeri {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .kontak {
+          grid-template-columns: 1fr;
+          padding: 36px;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .menu-toggle {
+          display: block;
+        }
+
+        nav {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2px;
+          padding: 12px 5%;
+          background: var(--putih);
+          border-bottom: 1px solid var(--garis);
+          display: none;
+        }
+
+        nav.buka {
+          display: flex;
+        }
+
+        .btn-nav {
+          margin-left: 0;
+          text-align: center;
+        }
+
+        .proyek-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .hero {
+          padding: 36px 0 56px;
+        }
+
+        .hero-utama {
+          padding: 28px 22px;
+        }
+
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .judul-section h2,
+        .kontak h2 {
+          font-size: 26px;
+        }
+
+        .keahlian-grid,
+        .galeri {
+          grid-template-columns: 1fr;
+        }
+
+        .foto.besar,
+        .foto.lebar {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+
+        .tl-kartu {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .tl-ikon {
+          width: 50px;
+          height: 50px;
+          font-size: 22px;
+        }
+
+        .tl-tahun {
+          justify-self: start;
+        }
+
+        .fitur {
+          grid-template-columns: 1fr;
+        }
+
+        .kontak {
+          padding: 28px 22px;
+        }
+
+        .terminal pre {
+          font-size: 11.5px;
+          padding: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        .muncul {
+          transition: none !important;
+          animation: none !important;
+        }
+
+        .muncul {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+    <header>
+      <div class="container header-inner">
+        <a href="#beranda" class="logo">
+          <div class="logo-kode">&lt;/&gt;</div>
+          AULIA <span>SHANDIKA</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+          ☰
+        </button>
+
+        <nav id="menu">
+          <a href="#beranda" class="aktif">Beranda</a>
+          <a href="#galeri">Galeri</a>
+          <a href="#pendidikan">Pendidikan</a>
+          <a href="#keahlian">Keahlian</a>
+          <a href="#proyek">Proyek</a>
+          <a href="#kontak" class="btn-nav">Hubungi Saya</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ========================================
+         HERO
+    ======================================== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-utama">
+          <span class="status">Mahasiswa Aktif · Sistem Informasi UMSU</span>
+
+          <h1>Halo, saya <span class="warna">Aulia Shandika</span></h1>
+
+          <div class="ketik">
+            <span id="teks-ketik"></span><span class="kursor"></span>
+          </div>
+
+          <p>
+            Saya mahasiswa <strong>Program Studi Sistem Informasi</strong> di
+            <strong>Universitas Muhammadiyah Sumatera Utara (UMSU)</strong>,
+            Medan. Saya senang belajar membangun aplikasi web, mulai dari
+            merancang tampilan, mengolah basis data, hingga membuat sistem yang
+            mudah dipakai.
+          </p>
+
+          <div class="tombol">
+            <a href="#pendidikan" class="btn btn-utama">Lihat Pendidikan →</a>
+            <a href="#proyek" class="btn btn-garis">Lihat Proyek</a>
+          </div>
+        </div>
+
+        <aside class="kartu-profil">
+          <div class="foto-profil">
+            <img src="images/aulia.jpeg" alt="Foto Aulia Shandika" />
+            <span class="lencana-kode">@aulia.shandika</span>
+          </div>
+
+          <h2>Aulia Shandika</h2>
+          <div class="peran">Mahasiswa Sistem Informasi · Medan</div>
+
+          <div class="info-mini">
+            <div>
+              <strong>S1</strong>
+              <small>Sistem Informasi</small>
+            </div>
+            <div>
+              <strong>UMSU</strong>
+              <small>Kampus</small>
+            </div>
+            <div>
+              <strong>Medan</strong>
+              <small>Domisili</small>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Jendela terminal -->
+        <div class="terminal">
+          <div class="terminal-bar">
+            <i></i><i></i><i></i>
+            <span>aulia@umsu: ~/portofolio</span>
+          </div>
+          <pre><span class="t-prompt">$</span> whoami
+aulia_shandika
+<span class="t-prompt">$</span> cat profil.json
+{
+  <span class="t-kunci">"nama"</span>   : <span class="t-teks">"Aulia Shandika"</span>,
+  <span class="t-kunci">"status"</span> : <span class="t-teks">"Mahasiswa Sistem Informasi"</span>,
+  <span class="t-kunci">"kampus"</span> : <span class="t-teks">"Universitas Muhammadiyah Sumatera Utara"</span>,
+  <span class="t-kunci">"kota"</span>   : <span class="t-teks">"Medan"</span>
+}
+<span class="t-prompt">$</span> <span class="t-abu"># scroll ke bawah untuk melihat galeri & riwayat pendidikan</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- ========================================
+             GALERI FOTO
+             Simpan foto di folder images/ dengan nama galeri-1.jpg s.d. galeri-6.jpg
+        ======================================== -->
+      <section class="blok" id="galeri">
+        <div class="judul-section muncul">
+          <div>
+            <div class="kode">// galeri.foto</div>
+            <h2>Galeri Foto</h2>
+          </div>
+          <p>Beberapa momen saya di kampus, kegiatan, dan keseharian.</p>
+        </div>
+
+        <div class="galeri muncul">
+          <figure class="foto besar">
+            <img
+              src="images/galeri-1.jpeg"
+              alt="Foto 1"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Mengajar SD dalam kegiatan KKN</figcaption>
+          </figure>
+          <figure class="foto">
+            <img
+              src="images/galeri-2.jpeg"
+              alt="Foto 2"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Kegiatan HIMAJI (Himasi Mengaji)</figcaption>
+          </figure>
+          <figure class="foto">
+            <img
+              src="images/galeri-3.jpeg"
+              alt="Foto 3"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Foto Unit Humas Himasi</figcaption>
+          </figure>
+          <figure class="foto lebar">
+            <img
+              src="images/galeri-4.jpg"
+              alt="Foto 4"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Foto Bersama Seluruh HUMAS</figcaption>
+          </figure>
+          <figure class="foto lebar">
+            <img
+              src="images/galeri-5.jpeg"
+              alt="Foto 5"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Foto dengan TEAM KKN</figcaption>
+          </figure>
+          <figure class="foto lebar">
+            <img
+              src="images/galeri-6.jpeg"
+              alt="Foto 6"
+              onerror="fotoKosong(this)"
+            />
+            <figcaption>Sosialisasi di SDN Bah Butong</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========================================
+             RIWAYAT PENDIDIKAN
+        ======================================== -->
+      <section class="blok" id="pendidikan">
+        <div class="judul-section muncul">
+          <div>
+            <div class="kode">// riwayat.pendidikan</div>
+            <h2>Riwayat Pendidikan</h2>
+          </div>
+          <p>
+            Perjalanan pendidikan saya, dari sekolah dasar hingga perguruan
+            tinggi.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item sekarang muncul">
+            <div class="kartu tl-kartu">
+              <div class="tl-ikon">🎓</div>
+              <div>
+                <div class="tl-jenjang">S1 · PERGURUAN TINGGI</div>
+                <h3>Universitas Muhammadiyah Sumatera Utara (UMSU)</h3>
+                <p>Program Studi Sistem Informasi · Medan</p>
+              </div>
+              <span class="tl-tahun"
+                ><span class="cek">2023</span> – Sekarang</span
+              >
+            </div>
+          </div>
+
+          <div class="tl-item muncul">
+            <div class="kartu tl-kartu">
+              <div class="tl-ikon">🏫</div>
+              <div>
+                <div class="tl-jenjang">SMA / SMK</div>
+                <h3><span class="cek">SMK EINSTEIN SCHOOL</span></h3>
+                <p>
+                  <span class="cek"
+                    >Jurusan Management Penerbangan · Tanjung Morawa</span
+                  >
+                </p>
+              </div>
+              <span class="tl-tahun"><span class="cek">2020 – 2023</span></span>
+            </div>
+          </div>
+
+          <div class="tl-item muncul">
+            <div class="kartu tl-kartu">
+              <div class="tl-ikon">📘</div>
+              <div>
+                <div class="tl-jenjang">SMP</div>
+                <h3><span class="cek">SMPS Nur-Azizi</span></h3>
+                <p><span class="cek">Tanjung Morawa</span></p>
+              </div>
+              <span class="tl-tahun"><span class="cek">2018 – 2020</span></span>
+            </div>
+          </div>
+
+          <div class="tl-item muncul">
+            <div class="kartu tl-kartu">
+              <div class="tl-ikon">✏️</div>
+              <div>
+                <div class="tl-jenjang">SD</div>
+                <h3><span class="cek">MIS AL-ITTIHADIYAH</span></h3>
+                <p><span class="cek">Tanjung Morawa</span></p>
+              </div>
+              <span class="tl-tahun"><span class="cek">2012 – 2018</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             KEAHLIAN
+        ======================================== -->
+      <section class="blok" id="keahlian">
+        <div class="judul-section muncul">
+          <div>
+            <div class="kode">// keahlian.teknologi</div>
+            <h2>Keahlian &amp; Teknologi</h2>
+          </div>
+          <p>Bahasa dan alat yang saya gunakan untuk membangun aplikasi web.</p>
+        </div>
+
+        <div class="keahlian-grid">
+          <div class="kartu keahlian muncul">
+            <div class="ikon">&lt;/&gt;</div>
+            <h3>Front-End</h3>
+            <p>
+              Membuat tampilan web yang menarik dan menyesuaikan layar laptop
+              maupun HP.
+            </p>
+            <div class="chip-group">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Responsive</span>
+            </div>
+          </div>
+
+          <div class="kartu keahlian muncul">
+            <div class="ikon">{ }</div>
+            <h3>Back-End</h3>
+            <p>
+              Mengolah data, login pengguna, dan alur transaksi di sisi server.
+            </p>
+            <div class="chip-group">
+              <span class="chip">PHP</span>
+              <span class="chip">Session</span>
+              <span class="chip">CRUD</span>
+            </div>
+          </div>
+
+          <div class="kartu keahlian muncul">
+            <div class="ikon">DB</div>
+            <h3>Basis Data &amp; Tools</h3>
+            <p>
+              Merancang tabel dan relasi data, serta menjalankan aplikasi di
+              server lokal.
+            </p>
+            <div class="chip-group">
+              <span class="chip">MySQL</span>
+              <span class="chip">phpMyAdmin</span>
+              <span class="chip">XAMPP</span>
+              <span class="chip">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             PROYEK
+        ======================================== -->
+      <section class="blok" id="proyek">
+        <div class="judul-section muncul">
+          <div>
+            <div class="kode">// proyek.pilihan</div>
+            <h2>Proyek Pilihan</h2>
+          </div>
+          <p>Aplikasi web yang sudah saya kembangkan selama kuliah.</p>
+        </div>
+
+        <div class="proyek-grid">
+          <article class="kartu proyek muncul">
+            <div class="proyek-gambar">
+              <img
+                src="images/proyek-motor.jpg"
+                alt="Tampilan website Aulia Shandika Motor"
+              />
+            </div>
+            <div class="proyek-body">
+              <div class="chip-group">
+                <span class="chip">PHP &amp; MySQL</span>
+                <span class="chip">E-Commerce</span>
+              </div>
+              <h3>Aulia Shandika Motor: Penjualan Sparepart</h3>
+              <p>
+                Website penjualan sparepart dan aksesoris sepeda motor dengan
+                dua jenis pengguna, yaitu pembeli dan admin.
+              </p>
+              <ul class="fitur">
+                <li>Katalog &amp; paging</li>
+                <li>Keranjang &amp; checkout</li>
+                <li>Kwitansi siap cetak</li>
+                <li>Konfirmasi via WhatsApp</li>
+                <li>Validasi pesanan admin</li>
+                <li>Kelola barang &amp; stok</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="kartu proyek muncul">
+            <div class="proyek-gambar">
+              <pre><span class="t-abu">&lt;!-- index.html --&gt;</span>
+<span class="t-kunci">&lt;section</span> id=<span class="t-teks">"pendidikan"</span><span class="t-kunci">&gt;</span>
+  <span class="t-kunci">&lt;h2&gt;</span>Riwayat Pendidikan<span class="t-kunci">&lt;/h2&gt;</span>
+  <span class="t-kunci">&lt;div</span> class=<span class="t-teks">"timeline"</span><span class="t-kunci">&gt;</span>
+    <span class="t-abu">...</span>
+  <span class="t-kunci">&lt;/div&gt;</span>
+<span class="t-kunci">&lt;/section&gt;</span></pre>
+            </div>
+            <div class="proyek-body">
+              <div class="chip-group">
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                <span class="chip">JavaScript</span>
+              </div>
+              <h3>Website Pribadi (Portofolio)</h3>
+              <p>
+                Website yang sedang Anda lihat ini: profil, galeri foto, dan
+                riwayat pendidikan dalam satu halaman yang responsif.
+              </p>
+              <ul class="fitur">
+                <li>Timeline pendidikan</li>
+                <li>Galeri foto + zoom</li>
+                <li>Animasi saat scroll</li>
+                <li>Tampilan HP &amp; laptop</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================================
+             KONTAK
+        ======================================== -->
+      <section class="kontak muncul" id="kontak">
+        <div>
+          <div class="kode">// mari.terhubung</div>
+          <h2>Mari Berkenalan!</h2>
+          <p>
+            Terbuka untuk berdiskusi tentang tugas kuliah, proyek web, atau
+            kolaborasi di bidang sistem informasi.
+          </p>
+        </div>
+
+        <div class="kontak-list">
+          <a href="auliashandika914@gmail.com">
+            <span class="ikon">✉️</span>
+            <span>
+              <small>Email</small>
+              <strong class="cek">auliashandika914@gmail.com</strong>
+            </span>
+          </a>
+          <a href="https://wa.me/6282286976858" target="_blank" rel="noopener">
+            <span class="ikon">💬</span>
+            <span>
+              <small>WhatsApp</small>
+              <strong class="cek">082286976858</strong>
+            </span>
+          </a>
+          <a
+            href="https://instagram.com/auliaashndika"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="ikon">📷</span>
+            <span>
+              <small>Instagram</small>
+              <strong class="cek">@auliaashndika</strong>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer>
+      <div class="container footer-inner">
+        <span
+          >&copy; <span id="tahun">2026</span> Aulia Shandika · Sistem Informasi
+          UMSU</span
+        >
+        <span class="mono">build with &lt;HTML/&gt; + CSS + JS</span>
+      </div>
+    </footer>
+
+    <!-- Lightbox galeri -->
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Foto diperbesar" id="lightbox-img" />
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+      // 1. Teks yang berganti seperti diketik
+      const daftarTeks = [
+        "Mahasiswa Sistem Informasi",
+        "Belajar Pengembangan Web",
+        "PHP · MySQL · JavaScript",
+        "Medan, Sumatera Utara",
+      ];
+      const elKetik = document.getElementById("teks-ketik");
+      let indeksTeks = 0;
+      let indeksHuruf = 0;
+      let menghapus = false;
+
+      function ketik() {
+        const teks = daftarTeks[indeksTeks];
+        elKetik.textContent = "> " + teks.slice(0, indeksHuruf);
+
+        if (!menghapus && indeksHuruf < teks.length) {
+          indeksHuruf++;
+          setTimeout(ketik, 70);
+        } else if (!menghapus) {
+          menghapus = true;
+          setTimeout(ketik, 1600);
+        } else if (indeksHuruf > 0) {
+          indeksHuruf--;
+          setTimeout(ketik, 35);
+        } else {
+          menghapus = false;
+          indeksTeks = (indeksTeks + 1) % daftarTeks.length;
+          setTimeout(ketik, 300);
+        }
+      }
+      ketik();
+
+      // 3. Klik foto galeri untuk memperbesar
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+
+      document.querySelectorAll(".foto").forEach(function (foto) {
+        foto.addEventListener("click", function () {
+          const img = foto.querySelector("img");
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightbox.classList.add("buka");
+        });
+      });
+
+      lightbox.addEventListener("click", function () {
+        lightbox.classList.remove("buka");
+      });
+
+      // 4. Menu di HP
+      const menu = document.getElementById("menu");
+      document
+        .getElementById("menu-toggle")
+        .addEventListener("click", function () {
+          menu.classList.toggle("buka");
+        });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.remove("buka");
+        });
+      });
+
+      // 5. Tandai menu sesuai bagian yang sedang dilihat
+      const bagian = document.querySelectorAll("section[id]");
+      const linkMenu = menu.querySelectorAll("a:not(.btn-nav)");
+
+      function tandaiMenu() {
+        let aktif = "beranda";
+        bagian.forEach(function (sec) {
+          if (window.scrollY >= sec.offsetTop - 140) {
+            aktif = sec.id;
+          }
+        });
+        linkMenu.forEach(function (link) {
+          link.classList.toggle(
+            "aktif",
+            link.getAttribute("href") === "#" + aktif,
+          );
+        });
+      }
+      window.addEventListener("scroll", tandaiMenu);
+
+      // 6. Animasi muncul saat di-scroll
+      const pengamat = new IntersectionObserver(
+        function (entri) {
+          entri.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("tampil");
+              pengamat.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document.querySelectorAll(".muncul").forEach(function (el) {
+        pengamat.observe(el);
+      });
+
+      // 7. Tahun otomatis di footer
+      document.getElementById("tahun").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
